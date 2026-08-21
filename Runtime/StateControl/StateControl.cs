@@ -25,7 +25,7 @@ namespace RishUI.StateControl
             get => _value;
             protected set
             {
-                if (_value.Equals(value)) return;
+                if (EqualityComparer<T>.Default.Equals(_value, value)) return;
                 
                 _value = value;
 
@@ -46,6 +46,14 @@ namespace RishUI.StateControl
             Element = element;
             Setter = setter;
             Value = initialValue;
+        }
+
+        protected void Reset()
+        {
+            ID = 0;
+            Element = null;
+            Setter = null;
+            _value = default;
         }
 
         protected abstract void Free();

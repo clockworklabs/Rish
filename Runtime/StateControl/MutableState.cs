@@ -11,7 +11,11 @@ namespace RishUI.StateControl
             control.Init(id, element, null, initialValue);
             return control;
         }
-        protected override void Free() => ReturnToPool(this);
+        protected override void Free()
+        {
+            Reset();
+            ReturnToPool(this);
+        }
 
         [SapTarget(nested: false)]
         public void SetValue(T value) => Value = value;

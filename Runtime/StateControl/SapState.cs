@@ -34,6 +34,7 @@ namespace RishUI.StateControl
         protected override void Free()
         {
             OnUpdate = null;
+            Reset();
             ReturnToPool(this);
         }
 

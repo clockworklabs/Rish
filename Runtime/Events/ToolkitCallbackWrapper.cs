@@ -46,6 +46,15 @@ namespace RishUI.Events
             OnlyAtTarget = phase == EventPhase.AtTargetOnly;
         }
 
+        public void Reset()
+        {
+            Target = null;
+            Callback = null;
+            Phase = default;
+            TrickleDown = TrickleDown.NoTrickleDown;
+            OnlyAtTarget = false;
+        }
+
         IToolkitCallbackWrapper.WrapResult IToolkitCallbackWrapper.Wraps<TEventType>(EventCallback<TEventType> callback, EventPhase phase)
         {
             if (callback is not EventCallback<T> typedCallback || typedCallback != Callback)
@@ -112,6 +121,7 @@ namespace RishUI.Events
 #endif
                 return;
             }
+            wrapper.Reset();
             pool.Push(wrapper);
         }
     }
