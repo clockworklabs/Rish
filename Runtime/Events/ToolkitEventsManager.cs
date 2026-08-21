@@ -8,6 +8,8 @@ namespace RishUI.Events
     {
         private List<ToolkitManipulator> Manipulators { get; set; }
         private List<IToolkitCallbackWrapper> Callbacks { get; set; }
+
+        public bool HasHandlers => Manipulators is { Count: > 0 } || Callbacks is { Count: > 0 };
         
         private VisualElement _visualElement;
         private VisualElement VisualElement
@@ -60,6 +62,10 @@ namespace RishUI.Events
             Manipulators.Remove(manipulator);
             
             manipulator.SetTarget(null);
+            if (!HasHandlers)
+            {
+                VisualElement = null;
+            }
         }
 
         public void AddCallback<T>(EventCallback<T> callback, EventPhase phase) where T : EventBase<T>, new()
@@ -106,6 +112,10 @@ namespace RishUI.Events
             ToolkitCallbacksPool.Return(wrapper);
             
             Callbacks.RemoveAtSwapBack(index);
+            if (!HasHandlers)
+            {
+                VisualElement = null;
+            }
         }
     }
 }

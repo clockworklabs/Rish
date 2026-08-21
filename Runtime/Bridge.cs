@@ -256,7 +256,10 @@ namespace RishUI
             var parentNode = node.Parent;
             while (parentNode is { Element: IRishElement rishElement })
             {
-                rishElement.EventsManager.OnMounted(Element);
+                if (rishElement.EventsManager.HasHandlers)
+                {
+                    rishElement.EventsManager.OnMounted(Element);
+                }
                 parentNode = parentNode.Parent;
             }
 
@@ -696,7 +699,10 @@ namespace RishUI
             var parentNode = Node.Parent;
             while (parentNode is { Element: IRishElement rishElement })
             {
-                rishElement.EventsManager.OnUnmounted(Element);
+                if (rishElement.EventsManager.HasHandlers)
+                {
+                    rishElement.EventsManager.OnUnmounted(Element);
+                }
                 parentNode = parentNode.Parent;
             }
         }

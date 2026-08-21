@@ -280,7 +280,8 @@ namespace RishUI
 
             manipulator.Reset();
             manipulator.Owner = this;
-            
+
+            EventsManager.OnMounted(GetVisualChild());
             EventsManager.AddManipulator(manipulator);
         }
         
@@ -302,7 +303,13 @@ namespace RishUI
         /// Register event callback for a UIToolkit event. This element must have a VisualElement descendant to be able to handle UIToolkit events.
         /// </summary>
         public void RegisterCallback<TEventType>(EventCallback<TEventType> callback, EventPhase phase = EventPhase.BubbleUp) where TEventType : EventBase<TEventType>, new() =>
+            AddCallback(callback, phase);
+
+        private void AddCallback<TEventType>(EventCallback<TEventType> callback, EventPhase phase) where TEventType : EventBase<TEventType>, new()
+        {
+            EventsManager.OnMounted(GetVisualChild());
             EventsManager.AddCallback(callback, phase);
+        }
 
         /// <summary>
         /// Unregister event callback for a UIToolkit event.

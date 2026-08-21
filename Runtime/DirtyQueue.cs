@@ -118,7 +118,10 @@ namespace RishUI
 
                 if (queue.Count > 0)
                 {
-                    Queues.Insert(0, GetFreeQueue());
+                    if (i == 0)
+                    {
+                        Queues.Insert(0, GetFreeQueue());
+                    }
 
                     break;
                 }

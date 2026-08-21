@@ -134,6 +134,38 @@ namespace RishUI
             return index + 1;
         }
 
+        private bool TryGetPreviousVisualElement(out VisualElement visualElement)
+        {
+            visualElement = null;
+
+            if (!IsVisualElement) return false;
+
+            var node = this;
+            while (node.Parent != null && !node.Parent.IsVisualElement)
+            {
+                node = node.Parent;
+            }
+
+            var parent = node.Parent;
+            if (parent == null) return false;
+
+            for (var i = Mathf.Min(node.VirtualIndex, parent.VirtualChildren.Count) - 1; i >= 0; i--)
+            {
+                var sibling = parent.VirtualChildren[i];
+                var visualDescendant = sibling.GetVisualDescendant();
+                if (visualDescendant == null) continue;
+                if (visualDescendant == this) continue;
+
+                visualElement = visualDescendant.VisualElement;
+                if (visualElement == null) continue;
+                if (visualElement == VisualElement) continue;
+
+                return true;
+            }
+
+            return false;
+        }
+
         internal ulong HashCode { get; private set; }
 
         // -------------------------------------------------------------------------------------------------------------
@@ -250,29 +282,24 @@ namespace RishUI
 #endif
 
             var currentIndex = visualParent.IndexOf(visualElement);
-            var index = GetRealIndex();
+            if (!TryGetPreviousVisualElement(out var previousVisualElement))
+            {
+                if (currentIndex <= 0)
+                {
+                    return;
+                }
 
-            if (currentIndex == index)
+                visualElement.SendToBack();
+
+                return;
+            }
+
+            if (currentIndex > 0 && visualParent[currentIndex - 1] == previousVisualElement)
             {
                 return;
             }
 
-            if (index <= 0)
-            {
-                visualElement.SendToBack();
-            }
-            else if (index >= visualParent.childCount - 1)
-            {
-                visualElement.BringToFront();
-            }
-            else if(currentIndex < index)
-            {
-                visualElement.PlaceInFront(visualParent[index]);
-            }
-            else
-            {
-                visualElement.PlaceBehind(visualParent[index]);
-            }
+            visualElement.PlaceInFront(previousVisualElement);
         }
 
         internal bool IsActive() => Machine.IsIn<ActiveState>();
