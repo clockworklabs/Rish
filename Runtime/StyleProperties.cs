@@ -923,9 +923,13 @@ namespace RishUI
             return true;
         }
         
+        // UI Toolkit only supports scaling on the X and Y axes.
+        internal Scale ToNativeScale() =>
+            new Scale(new Vector3(value.x, value.y, 1f));
+
         public static implicit operator UnityEngine.UIElements.StyleScale(StyleScale style) => style.keyword switch
         {
-            RishStyleKeyword.Undefined => new Scale(style.value),
+            RishStyleKeyword.Undefined => style.ToNativeScale(),
             _ => style.keyword.ToNative()
         };
 
