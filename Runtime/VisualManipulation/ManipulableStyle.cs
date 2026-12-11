@@ -1079,7 +1079,7 @@ namespace RishUI
             {
                 if(_scale.HasValue) return _scale.Value;
                 return _prevScale ??= Style.scale.keyword is RishStyleKeyword.Undefined
-                    ? new Scale(Style.scale.value)
+                    ? Style.scale.ToNativeScale()
                     : ResolvedStyle.scale;
             }
             set => _scale = value;
